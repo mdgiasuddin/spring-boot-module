@@ -38,10 +38,11 @@ public class ApiKeyTestService {
         String modifiedPayload = String.format("%s|%d|%s", requestId, epochMilli, json);
         String signature = SignatureUtil.sign(securityKey, modifiedPayload);
         log.info("Generated signature: {}", signature);
+        SecuredRequest requestBody = new SecuredRequest(requestId, epochMilli, signature, json);
 
         ApiResponse response = restClient.post()
                 .uri("/api/test/api-key")
-                .body(new SecuredRequest(requestId, epochMilli, signature, json))
+                .body(requestBody)
                 .retrieve()
                 .onStatus(status -> status.value() != 200, (req, res) -> {
                     throw new IllegalArgumentException("Invalid user creation payload provided.");

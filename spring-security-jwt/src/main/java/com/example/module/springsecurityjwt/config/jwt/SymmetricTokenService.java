@@ -13,12 +13,11 @@ import java.io.InputStream;
 
 /**
  * Generate Secret Key:
+ * SecureRandom SECURE_RANDOM = new SecureRandom();
  * byte[] bytes = new byte[64];
- * Random random = new SecureRandom();
- * random.nextBytes(bytes);
- * String.valueOf(Hex.encode(bytes));
+ * SECURE_RANDOM.nextBytes(bytes);
+ * HexFormat.of().formatHex(bytes);
  */
-
 @Slf4j
 @Component
 public class SymmetricTokenService extends AbstractJwtTokenService {
